@@ -17,7 +17,7 @@ export function LoginPage() {
     setIsSubmitting(true);
 
     try {
-      await userRepository.login({ username, password }); //⁡⁢⁣⁣TODO: save auth cookies | localStorage⁡
+      await userRepository.login({ username, password });
       navigate('/', { replace: true });
     } catch {
       setError('Не удалось войти.\nПроверьте логин и пароль.');

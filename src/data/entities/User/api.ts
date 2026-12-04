@@ -3,24 +3,24 @@ import type { User } from './UserModel';
 
 //TODO: Promise<User>?
 export async function login(body: { username: string; password: string }) {
-  const response = await axiosInstance.post('/login', body);
+  const response = await axiosInstance.post('/auth/sign-in', body);
 
   return response.data;
 }
 
 export async function register(body: { username: string; password: string }) {
-  const response = await axiosInstance.post('/register', body);
+  const response = await axiosInstance.post('/auth/sign-up', body);
   return response.data;
 }
 
 export async function logout() {
-  const response = await axiosInstance.post('/logout');
+  const response = await axiosInstance.post('/auth/logout');
 
   return response.data;
 }
 
-export async function getUser(): Promise<User> {
-  const response = await axiosInstance.get('/user');
+export async function getMe(): Promise<User> {
+  const response = await axiosInstance.get('/users/me');
 
   return response.data;
 }

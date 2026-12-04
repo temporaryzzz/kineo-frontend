@@ -17,7 +17,7 @@ export class UserRepository {
   useUser() {
     return useQuery({
       queryKey: usersKeys.me(),
-      queryFn: api.getUser,
+      queryFn: api.getMe,
       staleTime: Infinity,
       gcTime: Infinity,
       retry: false,
